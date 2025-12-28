@@ -1,0 +1,51 @@
+# Compiled binaries and executables
+###################################
+# Go build artifacts and output
+# Ignore the entire 'bin' directory where your final executables are stored
+bin/
+# Ignore any generic executable built in the root directory
+# (e.g., if you run 'go build' without specifying an output)
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Testing
+#########
+# Go test output files
+# Ignore test cache
+.gotestcache/
+# Ignore coverage files
+*.out
+
+# Dependency management
+#######################
+# Already in git: go.mod, go.sum
+
+# Temporary or Configuration Files
+##################################
+# Environment-specific configuration (secrets, keys, etc.)
+# If you use a file like .env for local variables, ignore it
+.env
+# If you use a file like 'config.yaml' or similar for local non-secret config,
+# consider ignoring it if it changes often or is user-specific.
+# Given your 'config/env.go', you might store actual environment variables
+# in a separate file or rely on the OS.
+# Add any specific config files that should not be committed (e.g., local overrides)
+# example: *.local.yaml
+
+# IDE and OS Files
+##################
+# macOS
+.DS_Store
+
+# GoLand/IntelliJ
+.idea/
+
+# VS Code
+.vscode/
+
+# Other editors (e.g., Vim swap files)
+*~
+# Backup files
+#*.bak

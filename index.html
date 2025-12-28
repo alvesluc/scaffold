@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      TokenDocs | Segurança e validade jurídica para seus documentos
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                lightgreen: "#bacd8f", // RGB: 186/205/143
+                blue: "#59aaff", // RGB: 89/170/255
+                offwhite: "#f2f2f2", // RGB: 242/242/242
+                darkgreen: "#425944", // RGB: 66/89/68
+                darkblue: "#162b40", // RGB: 22/43/64
+                black: "#0d0d0d", // RGB: 13/13/13
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+            animation: {
+              blob: "blob 7s infinite",
+              "ping-slow": "ping 3s cubic-bezier(0, 0, 0.2, 1) infinite",
+            },
+            keyframes: {
+              blob: {
+                "0%": { transform: "translate(0px, 0px) scale(1)" },
+                "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                "100%": { transform: "translate(0px, 0px) scale(1)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Custom utility for glass effect consistency */
+      .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+          "react/": "https://esm.sh/react@^19.2.3/",
+          "react": "https://esm.sh/react@^19.2.3"
+        }
+      }
+    </script>
+  </head>
+
+  <body class="bg-white text-brand-black">
+    <!-- Navbar -->
+    <nav
+      id="navbar"
+      class="fixed w-full z-50 transition-all duration-300 py-5 bg-transparent"
+    >
+      <div class="container mx-auto px-4 flex justify-between items-center">
+        <a href="#" class="flex items-center nav-text">
+          <img
+            src="https://tknc.com.br/logo.png"
+            alt="TokenDocs Logo"
+            class="h-8 md:h-10 w-auto transition-all"
+          />
+        </a>
+        <!-- Logo
+        <a
+          href="#"
+          class="text-2xl font-bold tracking-wider flex items-center gap-2 nav-text text-white"
+        >
+          <div class="w-3 h-3 rounded-full bg-brand-blue"></div>
+          TOKENDOCS
+        </a> -->
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#features"
+            class="text-sm font-medium hover:text-brand-blue transition-colors nav-link text-gray-300"
+            >Funcionalidades</a
+          >
+          <a
+            href="#how-it-works"
+            class="text-sm font-medium hover:text-brand-blue transition-colors nav-link text-gray-300"
+            >Como funciona</a
+          >
+          <a
+            href="#plans"
+            class="text-sm font-medium hover:text-brand-blue transition-colors nav-link text-gray-300"
+            >Planos</a
+          >
+
+          <button
+            id="nav-btn"
+            class="inline-flex items-center justify-center font-semibold transition-all duration-200 rounded-lg px-4 py-2 text-sm bg-white text-brand-darkblue hover:bg-brand-offwhite shadow-lg"
+          >
+            Acessar plataforma
+          </button>
+        </div>
+
+        <!-- Mobile Toggle -->
+        <button id="mobile-menu-btn" class="md:hidden nav-text text-white">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-lg py-4 px-4 flex flex-col gap-4 border-t border-gray-100"
+      >
+        <a
+          href="#features"
+          class="text-brand-darkblue font-medium py-2 mobile-link"
+          >Funcionalidades</a
+        >
+        <a
+          href="#how-it-works"
+          class="text-brand-darkblue font-medium py-2 mobile-link"
+          >Como funciona</a
+        >
+        <a
+          href="#plans"
+          class="text-brand-darkblue font-medium py-2 mobile-link"
+          >Planos</a
+        >
+        <a href="https://web.tokendocs.com.br/" class="w-full">
+          <button
+            class="w-full inline-flex items-center justify-center font-semibold transition-all duration-200 rounded-lg px-6 py-3 text-base bg-brand-darkgreen text-white hover:bg-brand-darkgreen/90"
+          >
+            Acessar plataforma
+          </button>
+        </a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero Section -->
+      <section
+        class="relative overflow-hidden bg-gradient-to-br from-brand-darkblue via-brand-black to-brand-black text-white pt-32 pb-20 lg:pt-40 lg:pb-32"
+      >
+        <!-- Background Abstract Pattern -->
+        <div
+          class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-brand-blue rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-blob"
+        ></div>
+        <div
+          class="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-brand-lightgreen rounded-full mix-blend-screen filter blur-[100px] opacity-10 animate-blob"
+          style="animation-delay: 2s"
+        ></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+          <div class="flex flex-col lg:flex-row items-center gap-12">
+            <div class="w-full lg:w-1/2 text-center lg:text-left">
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-darkgreen/20 border border-brand-lightgreen/30 text-brand-lightgreen text-sm font-medium mb-6"
+              >
+                <span class="relative flex h-2 w-2">
+                  <span
+                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-lightgreen opacity-75"
+                  ></span>
+                  <span
+                    class="relative inline-flex rounded-full h-2 w-2 bg-brand-lightgreen"
+                  ></span>
+                </span>
+                Inovação em Segurança Jurídica
+              </div>
+
+              <h1
+                class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6"
+              >
+                Validade Jurídica e
+                <span
+                  class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-lightgreen"
+                  >Segurança Inviolável</span
+                >
+                para seus Documentos
+              </h1>
+
+              <p
+                class="text-lg md:text-xl text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0"
+              >
+                O TokenDocs utiliza tecnologia avançada para criar uma
+                "impressão digital" única dos seus arquivos, protegendo contra
+                fraudes e garantindo conformidade legal. Simples, rápido e
+                seguro.
+              </p>
+
+              <div
+                class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              >
+                <a
+                  href="#plans"
+                  class="inline-flex items-center justify-center font-semibold transition-all duration-200 rounded-lg px-8 py-4 text-lg bg-brand-blue hover:bg-brand-blue/90 text-brand-darkblue shadow-lg shadow-brand-blue/30 group"
+                >
+                  Ver planos e preços
+                  <i
+                    data-lucide="arrow-right"
+                    class="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform"
+                  ></i>
+                </a>
+                <a
+                  href="#how-it-works"
+                  class="inline-flex items-center justify-center font-semibold transition-all duration-200 rounded-lg px-8 py-4 text-lg bg-brand-darkgreen/20 border border-brand-darkgreen/50 hover:bg-brand-darkgreen/30 text-white"
+                >
+                  Como funciona
+                </a>
+              </div>
+
+              <div
+                class="mt-10 flex items-center justify-center lg:justify-start gap-6 text-sm text-gray-500"
+              >
+                <div class="flex items-center gap-2">
+                  <i
+                    data-lucide="shield-check"
+                    class="h-5 w-5 text-brand-lightgreen"
+                  ></i>
+                  <span>Lei 12.682/2012</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i
+                    data-lucide="file-check"
+                    class="h-5 w-5 text-brand-lightgreen"
+                  ></i>
+                  <span>Decreto 10.278/2020</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full lg:w-1/2 relative">
+              <div
+                class="relative rounded-2xl bg-brand-darkblue/50 border border-brand-blue/20 shadow-2xl p-6 backdrop-blur-sm"
+              >
+                <div
+                  class="flex items-center justify-between mb-6 border-b border-white/10 pb-4"
+                >
+                  <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                  </div>
+                  <div class="text-gray-500 text-xs uppercase tracking-wider">
+                    Certificado de Autenticidade
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div
+                    class="flex items-center gap-4 p-4 rounded-lg bg-brand-black/40 border border-white/5"
+                  >
+                    <div
+                      class="bg-brand-blue/10 p-3 rounded-lg text-brand-blue"
+                    >
+                      <i data-lucide="file-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                      <div class="text-white font-medium">
+                        Contrato_Prestacao.pdf
+                      </div>
+                      <div class="text-brand-lightgreen text-sm">
+                        Autenticado e Registrado
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-4">
+                    <div
+                      class="p-3 bg-brand-black/40 rounded border border-white/5"
+                    >
+                      <div class="text-xs text-gray-500 mb-1">
+                        Hash (Impressão Digital)
+                      </div>
+                      <div class="text-xs font-mono text-gray-300 truncate">
+                        8f434346648f6b96df89dda901c5...
+                      </div>
+                    </div>
+                    <div
+                      class="p-3 bg-brand-black/40 rounded border border-white/5"
+                    >
+                      <div class="text-xs text-gray-500 mb-1">
+                        Registro (Timestamp)
+                      </div>
+                      <div class="text-xs font-mono text-gray-300">
+                        12/10/2023 14:30:22 UTC
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="mt-4 p-4 bg-brand-lightgreen/10 border border-brand-lightgreen/10 rounded-lg"
+                  >
+                    <p
+                      class="text-sm text-brand-lightgreen flex items-start gap-2"
+                    >
+                      <i
+                        data-lucide="shield-check"
+                        class="w-4 h-4 mt-0.5 shrink-0"
+                      ></i>
+                      Documento imutável com garantia de integridade pela rede
+                      Blockchain.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem Section -->
+      <section class="py-20 bg-brand-offwhite">
+        <div class="container mx-auto px-4">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-darkblue mb-4">
+              Por que documentos tradicionais (e digitais simples) são um risco?
+            </h2>
+            <p className="text-lg text-brand-darkgreen/80">
+              A fragilidade na comprovação de autoria e integridade gera
+              prejuízos financeiros e insegurança jurídica diariamente.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              class="bg-white p-8 rounded-xl shadow-sm border border-brand-lightgreen/20 transition-all hover:border-brand-lightgreen"
+            >
+              <div
+                class="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center text-red-500 mb-6 mx-auto border border-red-100"
+              >
+                <i data-lucide="file-x" class="w-8 h-8"></i>
+              </div>
+              <h3
+                class="text-xl font-bold text-brand-darkblue mb-3 text-center"
+              >
+                Fraudes e Adulterações
+              </h3>
+              <p class="text-brand-darkgreen/70 text-center">
+                Documentos físicos podem ser falsificados e arquivos digitais
+                (PDFs comuns) podem ser editados sem deixar rastros visíveis,
+                comprometendo a confiança.
+              </p>
+            </div>
+
+            <div
+              class="bg-white p-8 rounded-xl shadow-sm border border-brand-lightgreen/20 transition-all hover:border-brand-lightgreen"
+            >
+              <div
+                class="w-14 h-14 bg-orange-50 rounded-full flex items-center justify-center text-orange-500 mb-6 mx-auto border border-orange-100"
+              >
+                <i data-lucide="alert-triangle" class="w-8 h-8"></i>
+              </div>
+              <h3
+                class="text-xl font-bold text-brand-darkblue mb-3 text-center"
+              >
+                Insegurança Jurídica
+              </h3>
+              <p class="text-brand-darkgreen/70 text-center">
+                Sem uma prova robusta de data e autoria, contratos e laudos
+                podem ser contestados judicialmente, gerando longas disputas e
+                custos advocatícios.
+              </p>
+            </div>
+
+            <div
+              class="bg-white p-8 rounded-xl shadow-sm border border-brand-lightgreen/20 transition-all hover:border-brand-lightgreen"
+            >
+              <div
+                class="w-14 h-14 bg-gray-50 rounded-full flex items-center justify-center text-gray-500 mb-6 mx-auto border border-gray-100"
+              >
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+              </div>
+              <h3
+                class="text-xl font-bold text-brand-darkblue mb-3 text-center"
+              >
+                Falta de Rastreabilidade
+              </h3>
+              <p class="text-brand-darkgreen/70 text-center">
+                É difícil provar quem criou, quando foi criado e se o documento
+                é a versão original, dificultando auditorias e compliance
+                (LGPD).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+          <div class="flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-1/2">
+              <div class="relative">
+                <div
+                  class="absolute -inset-4 bg-brand-lightgreen/30 rounded-2xl transform rotate-2"
+                ></div>
+                <img
+                  src="https://ideogram.ai/assets/image/lossless/response/dSpWfpOnTam0yQ4fPXE2-Q"
+                  alt="Conceito de Segurança Digital e Tecnologia Blockchain"
+                  class="relative rounded-2xl shadow-2xl object-cover w-full h-auto border border-gray-100"
+                />
+              </div>
+            </div>
+
+            <div class="lg:w-1/2">
+              <div
+                class="inline-block px-3 py-1 bg-brand-lightgreen/20 text-brand-darkgreen rounded-full text-sm font-semibold mb-4"
+              >
+                Conceito Simplificado
+              </div>
+              <h2
+                class="text-3xl md:text-4xl font-bold text-brand-darkblue mb-6"
+              >
+                O que é Tokenização de Documentos?
+              </h2>
+
+              <p class="text-lg text-brand-darkgreen mb-6">
+                Imagine que você pudesse criar uma
+                <strong>Certidão de Nascimento Digital</strong> para cada
+                arquivo importante da sua empresa. É isso que o TokenDocs faz.
+              </p>
+
+              <p class="text-lg text-brand-darkgreen/80 mb-8">
+                Não guardamos o conteúdo do seu documento, apenas criamos uma
+                "impressão digital" matemática dele e a registramos em um
+                livro-razão público e inviolável (a Blockchain).
+              </p>
+
+              <div class="space-y-6">
+                <div class="flex gap-4">
+                  <div class="shrink-0 mt-1 p-2 bg-brand-offwhite rounded-lg">
+                    <i
+                      data-lucide="fingerprint"
+                      class="text-brand-darkgreen h-6 w-6"
+                    ></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-brand-darkblue">
+                      Identidade Única (Hash)
+                    </h4>
+                    <p class="text-gray-600 text-sm">
+                      Cada documento gera um código único. Se uma única vírgula
+                      for alterada no arquivo, o código muda completamente,
+                      acusando a fraude.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex gap-4">
+                  <div class="shrink-0 mt-1 p-2 bg-brand-offwhite rounded-lg">
+                    <i
+                      data-lucide="database"
+                      class="text-brand-darkgreen h-6 w-6"
+                    ></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-brand-darkblue">
+                      Registro Público (Blockchain)
+                    </h4>
+                    <p class="text-gray-600 text-sm">
+                      Registramos essa identidade em uma rede global de
+                      computadores. Uma vez registrado, é impossível apagar ou
+                      alterar a data do registro.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex gap-4">
+                  <div class="shrink-0 mt-1 p-2 bg-brand-offwhite rounded-lg">
+                    <i
+                      data-lucide="lock-keyhole"
+                      class="text-brand-darkgreen h-6 w-6"
+                    ></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-brand-darkblue">
+                      Propriedade e Autoria
+                    </h4>
+                    <p class="text-gray-600 text-sm">
+                      O "Token" funciona como um título de propriedade digital,
+                      provando que aquele documento pertencia a você naquela
+                      data específica.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="py-20 bg-brand-darkblue text-white">
+        <div class="container mx-auto px-4">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+              Como funciona na prática?
+            </h2>
+            <p class="text-brand-lightgreen/80 max-w-2xl mx-auto">
+              Um processo tecnológico complexo que transformamos em 4 passos
+              simples para você.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+            <!-- Connecting Line (Desktop) -->
+            <div
+              class="hidden lg:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-brand-blue/30 -z-0"
+            ></div>
+
+            <!-- Steps -->
+            <div
+              class="relative z-10 flex flex-col items-center text-center group"
+            >
+              <div
+                class="w-24 h-24 rounded-2xl bg-brand-black/50 border border-brand-blue/30 flex items-center justify-center mb-6 group-hover:border-brand-blue group-hover:bg-brand-blue/10 transition-colors duration-300 shadow-xl"
+              >
+                <i
+                  data-lucide="upload-cloud"
+                  class="text-brand-blue w-10 h-10"
+                ></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">1. Envio do Arquivo</h3>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Você faz o upload do seu documento (PDF, imagem, etc) na nossa
+                plataforma segura.
+              </p>
+            </div>
+
+            <div
+              class="relative z-10 flex flex-col items-center text-center group"
+            >
+              <div
+                class="w-24 h-24 rounded-2xl bg-brand-black/50 border border-brand-blue/30 flex items-center justify-center mb-6 group-hover:border-brand-blue group-hover:bg-brand-blue/10 transition-colors duration-300 shadow-xl"
+              >
+                <i
+                  data-lucide="file-digit"
+                  class="text-brand-blue w-10 h-10"
+                ></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">2. Geração da Digital</h3>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                O sistema calcula automaticamente o Hash (impressão digital
+                única) do seu arquivo.
+              </p>
+            </div>
+
+            <div
+              class="relative z-10 flex flex-col items-center text-center group"
+            >
+              <div
+                class="w-24 h-24 rounded-2xl bg-brand-black/50 border border-brand-blue/30 flex items-center justify-center mb-6 group-hover:border-brand-blue group-hover:bg-brand-blue/10 transition-colors duration-300 shadow-xl"
+              >
+                <i data-lucide="link" class="text-brand-blue w-10 h-10"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">3. Registro Blockchain</h3>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Essa digital é enviada para a Blockchain, criando um registro
+                imutável com data e hora.
+              </p>
+            </div>
+
+            <div
+              class="relative z-10 flex flex-col items-center text-center group"
+            >
+              <div
+                class="w-24 h-24 rounded-2xl bg-brand-black/50 border border-brand-blue/30 flex items-center justify-center mb-6 group-hover:border-brand-blue group-hover:bg-brand-blue/10 transition-colors duration-300 shadow-xl"
+              >
+                <i data-lucide="award" class="text-brand-blue w-10 h-10"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-3">4. Certificado</h3>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Você recebe um certificado de autenticidade com QR Code para
+                verificação pública.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-darkblue mb-4">
+              Benefícios Reais para seu Negócio
+            </h2>
+            <p class="text-brand-darkgreen max-w-2xl mx-auto">
+              Mais do que tecnologia, entregamos tranquilidade e eficiência
+              operacional.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature Cards -->
+            <div
+              class="p-6 rounded-xl border border-brand-offwhite bg-brand-offwhite hover:bg-white hover:border-brand-lightgreen transition-all duration-300 group"
+            >
+              <div
+                class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 transition-colors border border-gray-100"
+              >
+                <i
+                  data-lucide="scale"
+                  class="text-brand-darkgreen transition-colors w-6 h-6"
+                ></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-light-green mb-2">
+                Segurança Jurídica
+              </h3>
+              <p class="text-gray-600">
+                Baseado na MP 2.200-2/2001 e Decreto 10.278/2020, garantindo
+                presunção de veracidade.
+              </p>
+            </div>
+
+            <div
+              class="p-6 rounded-xl border border-brand-offwhite bg-brand-offwhite hover:bg-white hover:border-brand-lightgreen transition-all duration-300 group"
+            >
+              <div
+                class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 transition-colors border border-gray-100"
+              >
+                <i
+                  data-lucide="shield"
+                  class="text-brand-darkgreen transition-colors w-6 h-6"
+                ></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-light-green mb-2">
+                Imutabilidade Total
+              </h3>
+              <p class="text-gray-600">
+                Uma vez registrado na blockchain, o registro não pode ser
+                alterado, deletado ou censurado.
+              </p>
+            </div>
+
+            <div
+              class="p-6 rounded-xl border border-brand-offwhite bg-brand-offwhite hover:bg-white hover:border-brand-lightgreen transition-all duration-300 group"
+            >
+              <div
+                class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 transition-colors border border-gray-100"
+              >
+                <i
+                  data-lucide="users"
+                  class="text-brand-darkgreen transition-colors w-6 h-6"
+                ></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-light-green mb-2">
+                Prova de Autoria
+              </h3>
+              <p class="text-gray-600">
+                Garanta a propriedade intelectual de criações, documentos e
+                contratos no momento da criação.
+              </p>
+            </div>
+
+            <div
+              class="p-6 rounded-xl border border-brand-offwhite bg-brand-offwhite hover:bg-white hover:border-brand-lightgreen transition-all duration-300 group"
+            >
+              <div
+                class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 transition-colors border border-gray-100"
+              >
+                <i
+                  data-lucide="search"
+                  class="text-brand-darkgreen transition-colors w-6 h-6"
+                ></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-light-green mb-2">
+                Auditoria Simplificada
+              </h3>
+              <p class="text-gray-600">
+                Permita que qualquer pessoa valide a autenticidade do documento
+                através de um QR Code.
+              </p>
+            </div>
+
+            <div
+              class="p-6 rounded-xl border border-brand-offwhite bg-brand-offwhite hover:bg-white hover:border-brand-lightgreen transition-all duration-300 group"
+            >
+              <div
+                class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 transition-colors border border-gray-100"
+              >
+                <i
+                  data-lucide="globe"
+                  class="text-brand-darkgreen transition-colors w-6 h-6"
+                ></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-light-green mb-2">
+                Validade Digital
+              </h3>
+              <p class="text-gray-600">
+                Transforme documentos físicos em arquivos digitais com valor
+                original, eliminando papel.
+              </p>
+            </div>
+
+            <div
+              class="p-6 rounded-xl border border-brand-offwhite bg-brand-offwhite hover:bg-white hover:border-brand-lightgreen transition-all duration-300 group"
+            >
+              <div
+                class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mb-4 transition-colors border border-gray-100"
+              >
+                <i
+                  data-lucide="clock"
+                  class="text-brand-darkgreen transition-colors w-6 h-6"
+                ></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-light-green mb-2">
+                Redução de Fraudes
+              </h3>
+              <p class="text-gray-600">
+                Elimine o risco de documentos retroativos ou adulterados em
+                processos internos e externos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Use Cases Section -->
+      <section class="py-20 bg-brand-black text-white">
+        <div class="container mx-auto px-4">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+              Onde usar o TokenDocs?
+            </h2>
+            <p class="text-gray-400">
+              Versatilidade para pessoas físicas, empresas e setor público.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div
+              class="flex gap-4 p-6 bg-brand-darkblue/50 rounded-xl border border-brand-blue/10 hover:border-brand-blue/30 transition-colors"
+            >
+              <div class="shrink-0 text-brand-blue">
+                <i data-lucide="file-text" class="w-8 h-8"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold mb-2">Contratos e Acordos</h3>
+                <p class="text-gray-400 text-sm">
+                  Proteja contratos de prestação de serviços, NDAs e memorandos
+                  contra alterações posteriores à assinatura.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="flex gap-4 p-6 bg-brand-darkblue/50 rounded-xl border border-brand-blue/10 hover:border-brand-blue/30 transition-colors"
+            >
+              <div class="shrink-0 text-brand-blue">
+                <i data-lucide="briefcase" class="w-8 h-8"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold mb-2">Documentos Empresariais</h3>
+                <p class="text-gray-400 text-sm">
+                  Registre atas de reunião, balanços patrimoniais e políticas
+                  internas para compliance e auditoria.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="flex gap-4 p-6 bg-brand-darkblue/50 rounded-xl border border-brand-blue/10 hover:border-brand-blue/30 transition-colors"
+            >
+              <div class="shrink-0 text-brand-blue">
+                <i data-lucide="award" class="w-8 h-8"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold mb-2">Diplomas e Certificados</h3>
+                <p class="text-gray-400 text-sm">
+                  Instituições de ensino podem emitir diplomas à prova de
+                  falsificação, facilmente verificáveis por empregadores.
+                </p>
+              </div>
+            </div>
+
+            <div
+              class="flex gap-4 p-6 bg-brand-darkblue/50 rounded-xl border border-brand-blue/10 hover:border-brand-blue/30 transition-colors"
+            >
+              <div class="shrink-0 text-brand-blue">
+                <i data-lucide="file-spreadsheet" class="w-8 h-8"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold mb-2">
+                  Laudos e Relatórios Técnicos
+                </h3>
+                <p class="text-gray-400 text-sm">
+                  Engenheiros, médicos e peritos podem garantir que seus laudos
+                  não foram modificados por terceiros.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section id="plans" class="py-20 bg-brand-offwhite relative">
+        <div class="container mx-auto px-4">
+          <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-brand-darkblue mb-4">
+              Planos Flexíveis
+            </h2>
+            <p class="text-gray-600">
+              Escolha a melhor opção para proteger seus documentos hoje.
+            </p>
+          </div>
+
+          <div
+            class="flex flex-col md:flex-row justify-center gap-8 max-w-5xl mx-auto"
+          >
+            <!-- Plan 1 -->
+            <div
+              class="flex-1 rounded-2xl p-8 relative bg-white border-2 border-brand-lightgreen shadow-2xl scale-105 z-10"
+            >
+              <div
+                class="absolute top-0 right-0 left-0 -mt-4 flex justify-center"
+              >
+                <span
+                  class="bg-brand-darkgreen text-white text-sm font-bold px-4 py-1 rounded-full uppercase tracking-wide shadow-md"
+                >
+                  Oferta de Lançamento
+                </span>
+              </div>
+
+              <h3 class="text-2xl font-bold text-brand-darkblue mb-2">
+                Plano Starter
+              </h3>
+
+              <div class="mb-6">
+                <span class="text-gray-400 line-through text-sm block"
+                  >De R$ 199,00</span
+                >
+                <div class="flex items-end gap-1">
+                  <span class="text-4xl font-extrabold text-brand-darkblue"
+                    >R$ 39,00</span
+                  >
+                  <span class="text-gray-500 mb-1">/mês</span>
+                </div>
+              </div>
+
+              <ul class="space-y-4 mb-8">
+                <li class="flex items-start gap-3 text-gray-600">
+                  <i
+                    data-lucide="check"
+                    class="h-5 w-5 text-brand-darkgreen shrink-0"
+                  ></i>
+                  <span class="text-sm">100 documentos Tokenizados</span>
+                </li>
+                <li class="flex items-start gap-3 text-gray-600">
+                  <i
+                    data-lucide="check"
+                    class="h-5 w-5 text-brand-darkgreen shrink-0"
+                  ></i>
+                  <span class="text-sm">Certificado de autenticidade</span>
+                </li>
+                <li class="flex items-start gap-3 text-gray-600">
+                  <i
+                    data-lucide="check"
+                    class="h-5 w-5 text-brand-darkgreen shrink-0"
+                  ></i>
+                  <span class="text-sm">Armazenamento seguro</span>
+                </li>
+                <li class="flex items-start gap-3 text-gray-600">
+                  <i
+                    data-lucide="check"
+                    class="h-5 w-5 text-brand-darkgreen shrink-0"
+                  ></i>
+                  <span class="text-sm">Suporte por e-mail</span>
+                </li>
+              </ul>
+
+              <a href="https://web.tokendocs.com.br/cadastro">
+                <button
+                  class="w-full inline-flex items-center justify-center font-semibold transition-all duration-200 rounded-lg px-6 py-3 text-base bg-brand-darkgreen hover:bg-brand-darkgreen/90 text-white shadow-sm"
+                >
+                  Assinar agora
+                </button>
+              </a>
+            </div>
+
+            <!-- Plan 2 -->
+            <div
+              class="flex-1 rounded-2xl p-8 relative bg-white border border-gray-200 shadow-lg"
+            >
+              <h3 class="text-2xl font-bold text-brand-darkblue mb-2">
+                Corporativo
+              </h3>
+
+              <div class="mb-6">
+                <div class="flex items-end gap-1">
+                  <span class="text-4xl font-extrabold text-brand-darkblue"
+                    >Sob Consulta</span
+                  >
+                </div>
+              </div>
+
+              <ul class="space-y-4 mb-8">
+                <li class="flex items-start gap-3 text-gray-600">
+                  <i
+                    data-lucide="check"
+                    class="h-5 w-5 text-brand-darkgreen shrink-0"
+                  ></i>
+                  <span class="text-sm">Volume ilimitado</span>
+                </li>
+                <li class="flex items-start gap-3 text-gray-600">
+                  <i
+                    data-lucide="check"
+                    class="h-5 w-5 text-brand-darkgreen shrink-0"
+                  ></i>
+                  <span class="text-sm">API completa para integração</span>
+                </li>
+                <li class="flex items-start gap-3 text-gray-600">
+                  <i
+                    data-lucide="check"
+                    class="h-5 w-5 text-brand-darkgreen shrink-0"
+                  ></i>
+                  <span class="text-sm">Múltiplos usuários</span>
+                </li>
+                <li class="flex items-start gap-3 text-gray-600">
+                  <i
+                    data-lucide="check"
+                    class="h-5 w-5 text-brand-darkgreen shrink-0"
+                  ></i>
+                  <span class="text-sm">Ambiente customizável</span>
+                </li>
+              </ul>
+
+              <a href="mailto:contato@tknc.com.br">
+                <button
+                  class="w-full inline-flex items-center justify-center font-semibold transition-all duration-200 rounded-lg px-6 py-3 text-base border-2 border-brand-darkblue text-brand-darkblue hover:bg-brand-offwhite"
+                >
+                  Falar com consultor
+                </button>
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-12 text-center text-sm text-gray-500">
+            <p>
+              * O plano mensal inclui créditos para documentos excedentes sob
+              demanda.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Legal Trust Section -->
+      <section class="py-20 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-4">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-darkblue text-sm font-semibold mb-4"
+            >
+              <i data-lucide="shield" class="w-4 h-4"></i>
+              Compliance & Segurança
+            </div>
+            <h2 class="text-3xl font-bold text-brand-darkblue mb-4">
+              Sua tranquilidade é nossa prioridade
+            </h2>
+            <p class="text-gray-600 text-lg">
+              O TokenDocs foi construído seguindo rigorosamente a legislação
+              brasileira e os mais altos padrões de segurança da informação para
+              garantir validade jurídica.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- MP 2.200-2 -->
+            <div
+              class="flex flex-col items-start p-6 rounded-xl bg-brand-offwhite/50 border border-brand-offwhite hover:border-brand-blue/30 transition-all duration-300 hover:shadow-lg hover:bg-white"
+            >
+              <div
+                class="h-12 w-12 bg-white rounded-lg border border-gray-100 flex items-center justify-center mb-4 text-brand-darkblue font-bold shadow-sm"
+              >
+                <i data-lucide="scale" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-brand-darkblue mb-2">
+                MP 2.200-2/2001
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Base legal da Infraestrutura de Chaves Públicas Brasileira
+                (ICP-Brasil), garantindo a autenticidade, integridade e validade
+                jurídica de documentos em forma eletrônica.
+              </p>
+            </div>
+
+            <!-- Decreto 10.278 -->
+            <div
+              class="flex flex-col items-start p-6 rounded-xl bg-brand-offwhite/50 border border-brand-offwhite hover:border-brand-blue/30 transition-all duration-300 hover:shadow-lg hover:bg-white"
+            >
+              <div
+                class="h-12 w-12 bg-white rounded-lg border border-gray-100 flex items-center justify-center mb-4 text-brand-darkblue font-bold shadow-sm"
+              >
+                <i data-lucide="file-check" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-brand-darkblue mb-2">
+                Decreto 10.278
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Estabelece os requisitos técnicos e procedimentos para a
+                digitalização de documentos públicos e privados, equiparando
+                legalmente o arquivo digital ao físico.
+              </p>
+            </div>
+
+            <!-- LGPD -->
+            <div
+              class="flex flex-col items-start p-6 rounded-xl bg-brand-offwhite/50 border border-brand-offwhite hover:border-brand-blue/30 transition-all duration-300 hover:shadow-lg hover:bg-white"
+            >
+              <div
+                class="h-12 w-12 bg-white rounded-lg border border-gray-100 flex items-center justify-center mb-4 text-brand-darkblue font-bold shadow-sm"
+              >
+                LGPD
+              </div>
+              <h3 class="text-lg font-bold text-brand-darkblue mb-2">
+                Lei 13.709/2018
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Compromisso total com a Lei Geral de Proteção de Dados. Seus
+                dados são tratados com privacidade absoluta, transparência e
+                respeito aos seus direitos.
+              </p>
+            </div>
+
+            <!-- Segurança Técnica -->
+            <div
+              class="flex flex-col items-start p-6 rounded-xl bg-brand-offwhite/50 border border-brand-offwhite hover:border-brand-blue/30 transition-all duration-300 hover:shadow-lg hover:bg-white"
+            >
+              <div
+                class="h-12 w-12 bg-white rounded-lg border border-gray-100 flex items-center justify-center mb-4 text-brand-darkblue font-bold shadow-sm"
+              >
+                <i data-lucide="lock" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-lg font-bold text-brand-darkblue mb-2">
+                Criptografia Avançada
+              </h3>
+              <p class="text-sm text-gray-600 leading-relaxed">
+                Utilizamos hashing SHA-256 e tecnologia Blockchain, os mesmos
+                padrões de segurança de nível bancário, tornando seus registros
+                matematicamente invioláveis.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="py-20 bg-brand-darkgreen relative overflow-hidden">
+        <div
+          class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"
+        ></div>
+        <div
+          class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-brand-lightgreen rounded-full mix-blend-soft-light filter blur-3xl opacity-20"
+        ></div>
+
+        <div class="container mx-auto px-4 text-center relative z-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+            Comece a proteger seus documentos hoje
+          </h2>
+          <p class="text-brand-lightgreen text-lg mb-8 max-w-2xl mx-auto">
+            Crie sua conta gratuitamente e experimente a tecnologia que está
+            revolucionando a segurança jurídica digital.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="https://web.tokendocs.com.br/cadastro/">
+              <button
+                class="inline-flex items-center justify-center font-semibold transition-all duration-200 rounded-lg px-8 py-4 text-lg bg-white text-brand-darkblue hover:bg-gray-100 shadow-lg group"
+              >
+                Criar conta
+                <i
+                  data-lucide="arrow-right"
+                  class="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform"
+                ></i>
+              </button>
+            </a>
+            <!-- <button class="inline-flex items-center justify-center font-semibold transition-all duration-200 rounded-lg px-8 py-4 text-lg border-2 border-brand-darkblue text-brand-darkblue hover:bg-brand-offwhite bg-transparent border-white text-white hover:bg-white/10 hover:text-white">
+              Falar com Vendas
+            </button> -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-brand-black text-gray-400 py-12 border-t border-brand-darkblue"
+    >
+      <div class="container mx-auto px-4">
+        <div
+          class="flex flex-col md:flex-row justify-between items-center mb-8"
+        >
+          <div class="mb-4 md:mb-0 flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-brand-blue"></div>
+            <div>
+              <h2
+                class="text-2xl font-bold text-white tracking-wider leading-none"
+              >
+                TOKENDOCS
+              </h2>
+              <p class="text-xs mt-1 text-gray-500">
+                Uma solução do TKNC Group
+              </p>
+            </div>
+          </div>
+          <div class="flex gap-6 text-sm">
+            <a href="#" class="hover:text-brand-blue transition-colors"
+              >Termos de Uso</a
+            >
+            <a href="#" class="hover:text-brand-blue transition-colors"
+              >Privacidade</a
+            >
+            <a href="#" class="hover:text-brand-blue transition-colors"
+              >Suporte</a
+            >
+          </div>
+        </div>
+        <div class="text-center md:text-left text-xs text-gray-600">
+          © <span id="year"></span> TokenDocs. Todos os direitos reservados.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+      // Initialize Lucide Icons
+      lucide.createIcons();
+
+      // Set Year
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Navbar Scroll Logic
+      const navbar = document.getElementById("navbar");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const navText = document.querySelectorAll(".nav-text");
+      const navBtn = document.getElementById("nav-btn");
+
+      navBtn.onclick = () => {
+        window.location.href = "https://web.tokendocs.com.br/";
+      };
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 10) {
+          navbar.classList.add(
+            "bg-white/95",
+            "backdrop-blur-md",
+            "shadow-md",
+            "py-3"
+          );
+          navbar.classList.remove("bg-transparent", "py-5");
+
+          // Change Text Colors
+          navText.forEach((el) => {
+            el.classList.remove("text-white");
+            el.classList.add("text-brand-darkblue");
+          });
+          navLinks.forEach((el) => {
+            el.classList.remove("text-gray-300");
+            el.classList.add("text-brand-darkgreen");
+          });
+
+          // Change Button Variant
+          navBtn.classList.remove(
+            "bg-white",
+            "text-brand-darkblue",
+            "hover:bg-brand-offwhite"
+          );
+          navBtn.classList.add(
+            "bg-brand-darkgreen",
+            "text-white",
+            "hover:bg-brand-darkgreen/90",
+            "shadow-brand-blue/10"
+          );
+        } else {
+          navbar.classList.add("bg-transparent", "py-5");
+          navbar.classList.remove(
+            "bg-white/95",
+            "backdrop-blur-md",
+            "shadow-md",
+            "py-3"
+          );
+
+          // Revert Colors
+          navText.forEach((el) => {
+            el.classList.add("text-white");
+            el.classList.remove("text-brand-darkblue");
+          });
+          navLinks.forEach((el) => {
+            el.classList.add("text-gray-300");
+            el.classList.remove("text-brand-darkgreen");
+          });
+
+          // Revert Button
+          navBtn.classList.add(
+            "bg-white",
+            "text-brand-darkblue",
+            "hover:bg-brand-offwhite"
+          );
+          navBtn.classList.remove(
+            "bg-brand-darkgreen",
+            "text-white",
+            "hover:bg-brand-darkgreen/90",
+            "shadow-brand-blue/10"
+          );
+        }
+      });
+
+      // Mobile Menu Logic
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
+      let isMenuOpen = false;
+
+      mobileBtn.addEventListener("click", () => {
+        isMenuOpen = !isMenuOpen;
+        if (isMenuOpen) {
+          mobileMenu.classList.remove("hidden");
+          const icon = mobileBtn.querySelector("i");
+          icon.setAttribute("data-lucide", "x");
+        } else {
+          mobileMenu.classList.add("hidden");
+          const icon = mobileBtn.querySelector("i");
+          icon.setAttribute("data-lucide", "menu");
+        }
+        lucide.createIcons();
+      });
+
+      // Close mobile menu on link click
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          isMenuOpen = false;
+          mobileMenu.classList.add("hidden");
+          const icon = mobileBtn.querySelector("i");
+          icon.setAttribute("data-lucide", "menu");
+          lucide.createIcons();
+        });
+      });
+    </script>
+  </body>
+</html>
